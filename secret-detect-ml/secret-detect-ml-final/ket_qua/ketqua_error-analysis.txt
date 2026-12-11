@@ -1,0 +1,89 @@
+=== Giai đoạn 6: Phân tích lỗi (dự đoán OUT-OF-FOLD, không tự huấn luyện rồi tự đoán) ===
+Tổng 389 mẫu  |  ML đúng 83.3%  |  Entropy-only đúng 58.1%
+
+=== CASE ML ĐÚNG, ENTROPY-ONLY SAI (tổng 130, hiện 10) ===
+  [xuchengsheng/spring-reading] xsi = htt***nce (len=41)
+    nhãn thật: không phải secret | entropy=4.51 | length=41 | varname_hint=False | is_test_file=True | is_known_placeholder_hash=False
+    ML: xác suất secret=0.26 (ĐÚNG)  |  Entropy-only: dự đoán=secret (SAI)
+  [react-native-webrtc/react-native-webrtc] db_password = Pho***15# (len=12)
+    nhãn thật: SECRET THẬT | entropy=3.58 | length=12 | varname_hint=True | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.77 (ĐÚNG)  |  Entropy-only: dự đoán=không phải (SAI)
+  [typicode/hotel] db_password = dcf***0b4 (len=64)
+    nhãn thật: SECRET THẬT | entropy=3.74 | length=64 | varname_hint=True | is_test_file=True | is_known_placeholder_hash=False
+    ML: xác suất secret=0.69 (ĐÚNG)  |  Entropy-only: dự đoán=không phải (SAI)
+  [banzaicloud/pipeline] secret_key = acc***227 (len=57)
+    nhãn thật: SECRET THẬT | entropy=3.74 | length=57 | varname_hint=True | is_test_file=True | is_known_placeholder_hash=False
+    ML: xác suất secret=0.88 (ĐÚNG)  |  Entropy-only: dự đoán=không phải (SAI)
+  [xuchengsheng/spring-reading] xsi = htt***nce (len=41)
+    nhãn thật: không phải secret | entropy=4.51 | length=41 | varname_hint=False | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.16 (ĐÚNG)  |  Entropy-only: dự đoán=secret (SAI)
+  [react-native-webrtc/react-native-webrtc] name = and***NGS (len=40)
+    nhãn thật: không phải secret | entropy=4.53 | length=40 | varname_hint=False | is_test_file=True | is_known_placeholder_hash=False
+    ML: xác suất secret=0.26 (ĐÚNG)  |  Entropy-only: dự đoán=secret (SAI)
+  [netgloo/spring-boot-samples] xsi = htt***nce (len=41)
+    nhãn thật: không phải secret | entropy=4.51 | length=41 | varname_hint=False | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.05 (ĐÚNG)  |  Entropy-only: dự đoán=secret (SAI)
+  [netgloo/spring-boot-samples] xsi = htt***nce (len=41)
+    nhãn thật: không phải secret | entropy=4.51 | length=41 | varname_hint=False | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.05 (ĐÚNG)  |  Entropy-only: dự đoán=secret (SAI)
+  [NVIDIA/deepops] UBUNTU_DEEPOPS_VAGRANT_FILE = ${D***rm} (len=88)
+    nhãn thật: không phải secret | entropy=4.89 | length=88 | varname_hint=False | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.25 (ĐÚNG)  |  Entropy-only: dự đoán=secret (SAI)
+  [txperl/PixivBiu] db_password = Eag***18! (len=13)
+    nhãn thật: SECRET THẬT | entropy=3.55 | length=13 | varname_hint=True | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.65 (ĐÚNG)  |  Entropy-only: dự đoán=không phải (SAI)
+
+=== CASE ENTROPY-ONLY ĐÚNG, ML SAI (tổng 32, hiện 10) ===
+  [banzaicloud/pipeline] GarbageCollectTokenStoreWorkflowName = aut***ore (len=32)
+    nhãn thật: không phải secret | entropy=3.70 | length=32 | varname_hint=True | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.51 (SAI)  |  Entropy-only: dự đoán=không phải (ĐÚNG)
+  [prometheus-operator/prometheus-operator] SecretName = cli***key (len=14)
+    nhãn thật: không phải secret | entropy=3.24 | length=14 | varname_hint=True | is_test_file=True | is_known_placeholder_hash=False
+    ML: xác suất secret=0.53 (SAI)  |  Entropy-only: dự đoán=không phải (ĐÚNG)
+  [jgraph/drawio] SHAPE_PASSING_MAKE_CONTACT_2 = mxg***ct2 (len=57)
+    nhãn thật: không phải secret | entropy=4.12 | length=57 | varname_hint=True | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.78 (SAI)  |  Entropy-only: dự đoán=không phải (ĐÚNG)
+  [banzaicloud/pipeline] gkeTokenUri = tes***Uri (len=12)
+    nhãn thật: không phải secret | entropy=3.25 | length=12 | varname_hint=True | is_test_file=True | is_known_placeholder_hash=False
+    ML: xác suất secret=0.53 (SAI)  |  Entropy-only: dự đoán=không phải (ĐÚNG)
+  [gopl-zh/gopl-zh.github.com] signing_key = 7d8***0a3 (len=36)
+    nhãn thật: không phải secret | entropy=3.84 | length=36 | varname_hint=True | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.58 (SAI)  |  Entropy-only: dự đoán=không phải (ĐÚNG)
+  [keybase/client] config_value = Ird***pOQ (len=29)
+    nhãn thật: SECRET THẬT | entropy=4.51 | length=29 | varname_hint=False | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.30 (SAI)  |  Entropy-only: dự đoán=secret (ĐÚNG)
+  [jgraph/drawio] SECURITY_TOKEN_SERVICE = mxg***ice (len=34)
+    nhãn thật: không phải secret | entropy=4.42 | length=34 | varname_hint=True | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.79 (SAI)  |  Entropy-only: dự đoán=không phải (ĐÚNG)
+  [dremio/dremio-oss] tokenData = *O~***[!] (len=48)
+    nhãn thật: không phải secret | entropy=4.09 | length=48 | varname_hint=True | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.76 (SAI)  |  Entropy-only: dự đoán=không phải (ĐÚNG)
+  [fossasia/eventyay-checkin] secret = sec***e-1 (len=13)
+    nhãn thật: không phải secret | entropy=3.24 | length=13 | varname_hint=True | is_test_file=True | is_known_placeholder_hash=False
+    ML: xác suất secret=0.66 (SAI)  |  Entropy-only: dự đoán=không phải (ĐÚNG)
+  [bitsadmin/wesng] signing_key = cha***456 (len=14)
+    nhãn thật: không phải secret | entropy=3.66 | length=14 | varname_hint=True | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.61 (SAI)  |  Entropy-only: dự đoán=không phải (ĐÚNG)
+
+=== CẢ HAI ĐỀU SAI (giới hạn chung của cả hai phương pháp) (tổng 33, hiện 5) ===
+  [NVIDIA/deepops] KUBEFLOW_DEEPOPS_CONFIG_DIR = ${K***ow} (len=60)
+    nhãn thật: không phải secret | entropy=4.87 | length=60 | varname_hint=False | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.52 (SAI)  |  Entropy-only: dự đoán=secret (SAI)
+  [ThreeDotsLabs/watermill] auth_token = Sum***62^ (len=13)
+    nhãn thật: SECRET THẬT | entropy=3.24 | length=13 | varname_hint=True | is_test_file=True | is_known_placeholder_hash=False
+    ML: xác suất secret=0.36 (SAI)  |  Entropy-only: dự đoán=không phải (SAI)
+  [NVIDIA/deepops] KUBEFLOW_MANIFESTS_VERSION = ${K***.0} (len=37)
+    nhãn thật: không phải secret | entropy=4.63 | length=37 | varname_hint=False | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.66 (SAI)  |  Entropy-only: dự đoán=secret (SAI)
+  [prometheus-operator/prometheus-operator] auth_token = 923***ee9 (len=32)
+    nhãn thật: SECRET THẬT | entropy=3.67 | length=32 | varname_hint=True | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.45 (SAI)  |  Entropy-only: dự đoán=không phải (SAI)
+  [fex-team/kityminder] session_secret = b21***022 (len=32)
+    nhãn thật: SECRET THẬT | entropy=3.42 | length=32 | varname_hint=True | is_test_file=False | is_known_placeholder_hash=False
+    ML: xác suất secret=0.50 (SAI)  |  Entropy-only: dự đoán=không phải (SAI)
+
+=== Tóm tắt số lượng (dùng cho bảng trong báo cáo) ===
+  Cả hai đều đúng:            194
+  ML đúng, Entropy-only sai:  130
+  Entropy-only đúng, ML sai:  32
+  Cả hai đều sai:             33

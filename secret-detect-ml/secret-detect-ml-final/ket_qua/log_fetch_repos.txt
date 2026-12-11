@@ -1,0 +1,21 @@
+[rate_limit] Search API: còn 10/10 request, reset lúc 03:16:47
+[rate_limit] Core API  : còn 0/60 request, reset lúc 03:39:19
+[CẢNH BÁO] Chưa đặt GITHUB_TOKEN -- hạn mức thấp nhất (10 search/phút, 60 core/giờ). Tạo tại https://github.com/settings/tokens rồi export GITHUB_TOKEN=ghp_xxx
+[INFO] Còn 10 call search, cần 36; chương trình sẽ tự chờ reset hạn mức.
+
+[stage1] Tìm repo ngôn ngữ Python...
+  -> tìm được 9 repo
+
+[stage1] Tìm repo ngôn ngữ JavaScript...
+  -> tìm được 9 repo
+
+[stage1] Tìm repo ngôn ngữ Go...
+  -> tìm được 9 repo
+
+[stage1] Tìm repo ngôn ngữ Java...
+  -> tìm được 9 repo
+
+[stage1] Lấy commit SHA cố định cho 36 repo...
+
+[stage1] HOÀN TẤT: 36 repo -> /home/claude/run1/data/repos.csv
+  train: 27  |  test: 9 (25.0%, mục tiêu 25%)

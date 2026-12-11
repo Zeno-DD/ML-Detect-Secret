@@ -1,0 +1,28 @@
+=== Dữ liệu huấn luyện: 389 mẫu, 32.4% nhãn dương, 36 repo ===
+
+=== Bước 1: Tìm số cây bằng đường cong OOB error ===
+  n_estimators=  25  OOB error=0.1414
+  n_estimators=  50  OOB error=0.1517
+  n_estimators= 100  OOB error=0.1568
+  n_estimators= 150  OOB error=0.1568
+  n_estimators= 200  OOB error=0.1620
+  n_estimators= 300  OOB error=0.1568
+  n_estimators= 500  OOB error=0.1465
+  -> Gợi ý theo OOB = 25 (chỉ để tham khảo); dùng cố định n_estimators = 200
+
+=== Bước 2: GroupKFold theo repo (n_estimators=200) ===
+  Train ROC-AUC: 0.979  |  Val ROC-AUC: 0.915
+  Train PR-AUC:  0.962  |  Val PR-AUC:  0.873  (PR-AUC của mô hình đoán ngẫu nhiên ở tỉ lệ nhãn dương 32.4% là ~0.324 -- dùng làm mốc so sánh, vì PR-AUC thô không có ý nghĩa tuyệt đối như ROC-AUC)
+  Khoảng cách train-val (ROC-AUC): 0.064 -> hợp lý
+
+=== Baseline: entropy thuần (so sánh công bằng nhất) ===
+  Entropy-only ROC-AUC: 0.625  (so với ML Val ROC-AUC: 0.915)
+  Entropy-only PR-AUC:  0.424  (so với ML Val PR-AUC:  0.873)
+
+=== Feature importances (Gini) ===
+  length           0.483
+  entropy          0.263
+  varname_hint     0.171
+  is_known_placeholder_hash 0.047
+  is_test_file     0.036
+  is_comment       0.000

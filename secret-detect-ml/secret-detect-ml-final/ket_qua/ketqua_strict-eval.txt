@@ -1,0 +1,107 @@
+=== ĐÁNH GIÁ NGHIÊM KHẮC: 389 mẫu, 126 dương (32.4%), 36 repo ===
+
+[A] MÔ HÌNH ĐẦY ĐỦ (dự đoán out-of-fold, StratifiedGroupKFold theo repo, 200 cây, ngưỡng 0,5)
+  Random Forest (6 đặc trưng)                 TP=103 FP=42  FN=23  TN=221 P=0.710  R=0.817  F1=0.760
+  ROC-AUC=0.911   PR-AUC=0.837   (mốc PR-AUC ngẫu nhiên = tỉ lệ dương = 0.324)
+  MCC (ML) = 0.637;  MCC (entropy thuần) = 0.106   (MCC được khuyến nghị khi tỉ lệ dương bị thổi phồng do cách lấy mẫu)
+
+[B] QUY TẮC ĐƠN GIẢN KHÔNG CẦN HỌC (nếu một quy tắc gần bằng ML thì ML kém giá trị)
+  entropy >= 4.5 (baseline của đề tài)        TP=61  FP=98  FN=65  TN=165 P=0.384  R=0.484  F1=0.428
+  chỉ cần tên biến gợi ý secret               TP=89  FP=94  FN=37  TN=169 P=0.486  R=0.706  F1=0.576
+  entropy >= ngưỡng HOẶC tên biến gợi ý       TP=115 FP=191 FN=11  TN=72  P=0.376  R=0.913  F1=0.532
+  tên biến gợi ý VÀ không phải hash đã biết   TP=89  FP=90  FN=37  TN=173 P=0.497  R=0.706  F1=0.584
+  chuỗi hex có độ dài KHÔNG chuẩn (khác 32/40/64)TP=23  FP=3   FN=103 TN=260 P=0.885  R=0.183  F1=0.303
+  (tên gợi ý HOẶC hex lạ) VÀ không phải hash đã biếtTP=96  FP=90  FN=30  TN=173 P=0.516  R=0.762  F1=0.615
+  -> F1 của ML = 0.760; quy tắc đơn giản tốt nhất = 0.615 (chênh +0.145)
+
+[C] ABLATION: bỏ từng đặc trưng / nhóm đặc trưng (cùng cách chia, cùng 200 cây)
+  đầy đủ                                      F1=0.760  PR-AUC=0.837
+  chỉ đặc trưng hình dạng (entropy, length)   F1=0.740 (-0.020)  PR-AUC=0.795
+  chỉ đặc trưng ngữ cảnh (4 đặc trưng còn lại)F1=0.536 (-0.224)  PR-AUC=0.503
+  bỏ entropy                                  F1=0.711 (-0.049)  PR-AUC=0.801
+  bỏ varname_hint                             F1=0.710 (-0.050)  PR-AUC=0.771
+  bỏ is_test_file                             F1=0.755 (-0.005)  PR-AUC=0.849
+  bỏ is_comment                               F1=0.765 (+0.005)  PR-AUC=0.854
+  bỏ is_known_placeholder_hash                F1=0.769 (+0.009)  PR-AUC=0.843
+  bỏ length                                   F1=0.569 (-0.191)  PR-AUC=0.651
+  hồi quy logistic (6 đặc trưng)              F1=0.554 (-0.206)  PR-AUC=0.652
+
+[D] BOOTSTRAP THEO REPO (1000 lần, lấy mẫu lại cả repo, KHÔNG huấn luyện lại)
+  F1(ML) - F1(entropy thuần): trung bình +0.327, KTC 95% [+0.203, +0.444], ML hơn trong 100.0% lần lấy mẫu
+  F1(ML): KTC 95% [0.680, 0.841]
+
+[E] KIỂM TRA DẤU VẾT NHÂN TẠO TRONG DỮ LIỆU (mô hình có thể đang học luật của bộ sinh mẫu)
+  P(tên biến gợi ý | dương) = 0.706;  P(tên biến gợi ý | âm) = 0.357   (bộ sinh đặt 0,7 cho dương)
+  Mẫu hex dương có độ dài KHÔNG chuẩn: 63.9%  |  mẫu hex âm có độ dài chuẩn 32/40/64: 96.3%
+  (secret hex thật ngoài đời thường có độ dài chuẩn 32/40/64; nếu mẫu dương nhân tạo lại thường lệch chuẩn thì `length` đang tách nhãn nhờ dấu vết của bộ sinh.)
+  base64_blob              n=13   nhãn=0  độ dài 43-74  entropy TB 5.07
+  connection_string        n=40   nhãn=1  độ dài 54-54  entropy TB 4.80
+  git_sha                  n=33   nhãn=0  độ dài 40-40  entropy TB 3.67
+  human_password           n=23   nhãn=1  độ dài 12-14  entropy TB 3.41
+  known_placeholder_hash   n=25   nhãn=0  độ dài 32-64  entropy TB 0.58
+  md5_hash                 n=11   nhãn=0  độ dài 32-32  entropy TB 3.54
+  placeholder              n=5    nhãn=0  độ dài 14-24  entropy TB 3.59
+  random_base64_token      n=27   nhãn=1  độ dài 24-48  entropy TB 4.70
+  random_hex_token         n=36   nhãn=1  độ dài 32-64  entropy TB 3.74
+  real_negative            n=160  nhãn=0  độ dài 12-107  entropy TB 4.11
+  sha256_hash              n=13   nhãn=0  độ dài 64-64  entropy TB 3.81
+  uuid                     n=3    nhãn=0  độ dài 36-36  entropy TB 3.78
+
+[F] ĐỔI NGƯỠNG PHÂN LOẠI (ML)
+  ngưỡng 0.3                                  TP=122 FP=120 FN=4   TN=143 P=0.504  R=0.968  F1=0.663
+  ngưỡng 0.4                                  TP=113 FP=70  FN=13  TN=193 P=0.617  R=0.897  F1=0.731
+  ngưỡng 0.5                                  TP=103 FP=42  FN=23  TN=221 P=0.710  R=0.817  F1=0.760
+  ngưỡng 0.6                                  TP=91  FP=28  FN=35  TN=235 P=0.765  R=0.722  F1=0.743
+  ngưỡng 0.7                                  TP=72  FP=15  FN=54  TN=248 P=0.828  R=0.571  F1=0.676
+
+[G] KẾT QUẢ THEO KIỂU MẪU (ML, ngưỡng 0,5) -- 'real_negative' là phần DUY NHẤT lấy từ mã thật
+  base64_blob              âm:   báo nhầm 6/13
+  connection_string        dương: bắt được 40/40
+  git_sha                  âm:   báo nhầm 1/33
+  human_password           dương: bắt được 17/23
+  known_placeholder_hash   âm:   báo nhầm 1/25
+  md5_hash                 âm:   báo nhầm 0/11
+  placeholder              âm:   báo nhầm 3/5
+  random_base64_token      dương: bắt được 21/27
+  random_hex_token         dương: bắt được 25/36
+  real_negative            âm:   báo nhầm 30/160
+  sha256_hash              âm:   báo nhầm 0/13
+  uuid                     âm:   báo nhầm 1/3
+
+[H] BASE RATE: SỐ CẢNH BÁO SAI TRÊN MỖI SECRET THẬT NẾU TỈ LỆ SECRET NGOÀI ĐỜI THẤP HƠN
+  ML đề xuất: TPR=0.817; FPR trên mọi mẫu âm=0.160; FPR trên mẫu âm THẬT=0.188
+     nếu 31.6% ứng viên là secret thật: precision ước tính = 0.668; khoảng 0.5 cảnh báo sai cho mỗi secret thật
+     nếu 5.0% ứng viên là secret thật: precision ước tính = 0.187; khoảng 4.4 cảnh báo sai cho mỗi secret thật
+     nếu 1.0% ứng viên là secret thật: precision ước tính = 0.042; khoảng 22.7 cảnh báo sai cho mỗi secret thật
+     nếu 0.1% ứng viên là secret thật: precision ước tính = 0.004; khoảng 229.1 cảnh báo sai cho mỗi secret thật
+  Entropy thuần: TPR=0.484; FPR trên mọi mẫu âm=0.373; FPR trên mẫu âm THẬT=0.531
+     nếu 31.6% ứng viên là secret thật: precision ước tính = 0.296; khoảng 2.4 cảnh báo sai cho mỗi secret thật
+     nếu 5.0% ứng viên là secret thật: precision ước tính = 0.046; khoảng 20.8 cảnh báo sai cho mỗi secret thật
+     nếu 1.0% ứng viên là secret thật: precision ước tính = 0.009; khoảng 108.6 cảnh báo sai cho mỗi secret thật
+     nếu 0.1% ứng viên là secret thật: precision ước tính = 0.001; khoảng 1096.2 cảnh báo sai cho mỗi secret thật
+  (dùng FPR của mẫu âm thật; ứng viên ngoài đời cũng đã qua bộ lọc regex/entropy nên đây chỉ là ước lượng thô.)
+
+GHI CHÚ SNOOPING: số cây ở `train` được chọn bằng đường cong OOB trên TOÀN BỘ dữ liệu rồi mới đánh giá GroupKFold trên cùng dữ liệu (dạng 'k-fold cross-validation snooping' trong bảng 8 của Arp và cộng sự); stage 5b/6/8 cố định 200 cây. Nên nêu rõ, hoặc chọn tham số bằng vòng lồng.
+
+[I] GIỮ LẠI TỪNG KIỂU MẪU RA KHỎI HUẤN LUYỆN (kiểm tra tổng quát hóa sang kiểu chưa từng thấy)
+  Mẫu DƯƠNG: bắt được bao nhiêu khi kiểu đó vắng mặt lúc huấn luyện (so với khi có mặt, out-of-fold)
+    connection_string      vắng mặt: 21/40   |   có mặt: 40/40
+    human_password         vắng mặt: 0/23   |   có mặt: 17/23
+    random_base64_token    vắng mặt: 7/27   |   có mặt: 21/27
+    random_hex_token       vắng mặt: 0/36   |   có mặt: 25/36
+  Mẫu ÂM nhân tạo: báo nhầm bao nhiêu khi kiểu đó vắng mặt lúc huấn luyện (so với khi có mặt)
+    base64_blob            vắng mặt: 8/13   |   có mặt: 6/13
+    git_sha                vắng mặt: 2/33   |   có mặt: 1/33
+    known_placeholder_hash vắng mặt: 2/25   |   có mặt: 1/25
+    md5_hash               vắng mặt: 6/11   |   có mặt: 0/11
+    placeholder            vắng mặt: 3/5   |   có mặt: 3/5
+    sha256_hash            vắng mặt: 13/13   |   có mặt: 0/13
+    uuid                   vắng mặt: 2/3   |   có mặt: 1/3
+
+[J] KIỂM TRA MẪU TRÙNG LẶP (giá trị thật bị che nên dùng 'vân tay' thô)
+  Vân tay [kiểu + độ dài + entropy]: 128/389 mẫu (32.9%) trùng một mẫu khác
+  Vân tay [tên biến + giá trị che bớt]: 90/389 mẫu (23.1%) trùng một mẫu khác
+  Sau khi loại trùng theo vân tay [kiểu + độ dài + entropy]: còn 261/389 mẫu
+    F1  : 0.760 -> 0.710   |   MCC: 0.637 -> 0.531   (đánh giá lại bằng cùng cách chia theo kho)
+
+CÁCH ĐỌC: nếu [B] có quy tắc gần bằng ML, hoặc [C] cho thấy chỉ một đặc trưng gánh gần hết kết quả, hoặc [E] cho thấy dấu vết nhân tạo rõ, thì phải nêu thẳng trong báo cáo thay vì trình bày ROC-AUC như bằng chứng ML phát hiện secret thật.

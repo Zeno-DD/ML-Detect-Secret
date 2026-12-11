@@ -1,0 +1,19 @@
+=== Paired t-test: ML vs Entropy-only qua 5 seed ===
+(StratifiedGroupKFold 5 fold/seed -- giữ tỉ lệ nhãn VÀ không để 1 repo vừa ở train vừa ở validation trong cùng 1 fold)
+
+  seed=   13  ML F1=0.729  Entropy-only F1=0.428  chênh lệch=+0.301
+  seed=   42  ML F1=0.760  Entropy-only F1=0.428  chênh lệch=+0.332
+  seed=  101  ML F1=0.749  Entropy-only F1=0.428  chênh lệch=+0.321
+  seed= 2024  ML F1=0.763  Entropy-only F1=0.428  chênh lệch=+0.335
+  seed=    7  ML F1=0.741  Entropy-only F1=0.428  chênh lệch=+0.313
+
+  ML F1 trung bình:           0.748 (+/- 0.013)
+  Entropy-only F1 trung bình: 0.428 (+/- 0.000)
+  Chênh lệch trung bình:      +0.320
+
+=== Paired t-test (scipy.stats.ttest_rel) ===
+  t-statistic = 50.693
+  p-value     = 0.0000
+  -> p < 0.05: khác biệt khó do ngẫu nhiên (với 5 seed, bậc tự do thấp -- vẫn nên diễn giải thận trọng, không tuyệt đối hóa).
+
+  LƯU Ý: n=5 seed là mẫu khá nhỏ cho kiểm định thống kê -- p-value ở đây mang tính tham khảo, nên nêu rõ giới hạn này khi trích dẫn trong báo cáo.

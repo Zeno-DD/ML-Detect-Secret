@@ -1,0 +1,46 @@
+Định vị lại số dòng: 373/373 mẫu khớp theo nội dung, 0 mẫu giữ số dòng đã ghi (không định vị được).
+
+=== So sánh trên 373 mẫu gán nhãn (119 dương, 254 âm) ===
+(ML và entropy thuần: dự đoán out-of-fold; TruffleHog/gitleaks: cấu hình mặc định, TruffleHog --no-verification)
+
+Phương pháp        TP   FP   FN   TN  Precision   Recall      F1
+Entropy thuần      41  108   78  146      0.275    0.345   0.306
+ML đề xuất        100   24   19  230      0.806    0.840   0.823
+gitleaks           57   25   62  229      0.695    0.479   0.567
+trufflehog         12    0  107  254      1.000    0.101   0.183
+detect-secrets     95   63   24  191      0.601    0.798   0.686
+
+--- Tỉ lệ bắt được mẫu DƯƠNG theo kiểu sinh (recall) ---
+  base32_secret         Entropy thuần=0/16  ML đề xuất=16/16  gitleaks=15/16  trufflehog=0/16  detect-secrets=14/16
+  connection_string     Entropy thuần=18/18  ML đề xuất=13/18  gitleaks=0/18  trufflehog=12/18  detect-secrets=18/18
+  human_password        Entropy thuần=0/14  ML đề xuất=14/14  gitleaks=0/14  trufflehog=0/14  detect-secrets=12/14
+  passphrase            Entropy thuần=0/14  ML đề xuất=9/14  gitleaks=0/14  trufflehog=0/14  detect-secrets=13/14
+  prefixed_token        Entropy thuần=12/15  ML đề xuất=15/15  gitleaks=14/15  trufflehog=0/15  detect-secrets=14/15
+  random_base64_token   Entropy thuần=11/13  ML đề xuất=10/13  gitleaks=4/13  trufflehog=0/13  detect-secrets=13/13
+  random_hex_token      Entropy thuần=0/11  ML đề xuất=5/11  gitleaks=6/11  trufflehog=0/11  detect-secrets=11/11
+  uuid_key              Entropy thuần=0/18  ML đề xuất=18/18  gitleaks=18/18  trufflehog=0/18  detect-secrets=0/18
+
+--- Số lần báo nhầm trên mẫu ÂM theo kiểu (false positive) ---
+  base64_blob           Entropy thuần=7/8  ML đề xuất=4/8  gitleaks=0/8  trufflehog=0/8  detect-secrets=5/8
+  build_id              Entropy thuần=0/1  ML đề xuất=0/1  gitleaks=0/1  trufflehog=0/1  detect-secrets=0/1
+  git_sha               Entropy thuần=0/8  ML đề xuất=1/8  gitleaks=3/8  trufflehog=0/8  detect-secrets=6/8
+  hex_digest            Entropy thuần=0/11  ML đề xuất=2/11  gitleaks=7/11  trufflehog=0/11  detect-secrets=8/11
+  known_placeholder_hashEntropy thuần=0/11  ML đề xuất=0/11  gitleaks=0/11  trufflehog=0/11  detect-secrets=2/11
+  lockfile_integrity    Entropy thuần=15/15  ML đề xuất=4/15  gitleaks=0/15  trufflehog=0/15  detect-secrets=9/15
+  long_identifier       Entropy thuần=0/4  ML đề xuất=1/4  gitleaks=0/4  trufflehog=0/4  detect-secrets=0/4
+  md5_hash              Entropy thuần=0/16  ML đề xuất=3/16  gitleaks=9/16  trufflehog=0/16  detect-secrets=15/16
+  placeholder           Entropy thuần=0/2  ML đề xuất=0/2  gitleaks=0/2  trufflehog=0/2  detect-secrets=0/2
+  real_negative         Entropy thuần=82/160  ML đề xuất=6/160  gitleaks=1/160  trufflehog=0/160  detect-secrets=15/160
+  sha256_hash           Entropy thuần=0/6  ML đề xuất=0/6  gitleaks=2/6  trufflehog=0/6  detect-secrets=3/6
+  uri_no_credentials    Entropy thuần=0/4  ML đề xuất=0/4  gitleaks=0/4  trufflehog=0/4  detect-secrets=0/4
+  url_path              Entropy thuần=4/5  ML đề xuất=0/5  gitleaks=0/5  trufflehog=0/5  detect-secrets=0/5
+  uuid                  Entropy thuần=0/3  ML đề xuất=3/3  gitleaks=3/3  trufflehog=0/3  detect-secrets=0/3
+
+--- Cảnh báo NGOÀI tập mẫu gán nhãn, chỉ trong các tệp có mẫu (không có nhãn, chỉ đếm để đo độ ồn) ---
+  gitleaks: 6 vị trí (tổng phát hiện thô: 88)
+  trufflehog: 1 vị trí (tổng phát hiện thô: 13)
+  detect-secrets: 47 vị trí (tổng phát hiện thô: 237)
+
+Đã lưu dự đoán từng mẫu: /home/claude/work/data_v2/compare_tools.csv
+
+LƯU Ý khi diễn giải: mẫu dương là mẫu tự sinh của đề tài (xem mục hạn chế); công cụ dùng luật mặc định và không quét lịch sử Git; TruffleHog bị tắt xác thực vì mẫu không có hiệu lực thật.
